@@ -80,19 +80,23 @@ func NewWeatherWidget(service *services.WeatherService, refreshRate time.Duratio
 func (w *WeatherWidget) fetchWeather() {
 	data, err := w.service.FetchWeather()
 	if err != nil {
-		w.tempLabel.SetText("N/A")
-		w.windLabel.SetText("")
-		w.conditionLabel.SetText("")
-		w.statusLabel.SetText(err.Error())
-		w.lastUpdate.SetText("")
+		fyne.Do(func() {
+			w.tempLabel.SetText("N/A")
+			w.windLabel.SetText("")
+			w.conditionLabel.SetText("")
+			w.statusLabel.SetText(err.Error())
+			w.lastUpdate.SetText("")
+		})
 		return
 	}
 
-	w.tempLabel.SetText(fmt.Sprintf("%.1f°C", data.Temperature))
-	w.windLabel.SetText(fmt.Sprintf("Wind: %.1f km/h", data.WindSpeed))
-	w.conditionLabel.SetText(data.Condition)
-	w.statusLabel.SetText("")
-	w.lastUpdate.SetText(fmt.Sprintf("Updated: %s", time.Now().Format("15:04:05")))
+	fyne.Do(func() {
+		w.tempLabel.SetText(fmt.Sprintf("%.1f°C", data.Temperature))
+		w.windLabel.SetText(fmt.Sprintf("Wind: %.1f km/h", data.WindSpeed))
+		w.conditionLabel.SetText(data.Condition)
+		w.statusLabel.SetText("")
+		w.lastUpdate.SetText(fmt.Sprintf("Updated: %s", time.Now().Format("15:04:05")))
+	})
 }
 
 // CreateRenderer returns the widget renderer

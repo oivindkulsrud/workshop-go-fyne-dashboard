@@ -57,8 +57,13 @@ func NewTimeWidget() *TimeWidget {
 
 func (w *TimeWidget) updateTime() {
 	now := time.Now()
-	w.timeLabel.SetText(now.Format("15:04:05"))
-	w.dateLabel.SetText(now.Format("Monday, Jan 2, 2006"))
+	timeText := now.Format("15:04:05")
+	dateText := now.Format("Monday, Jan 2, 2006")
+
+	fyne.Do(func() {
+		w.timeLabel.SetText(timeText)
+		w.dateLabel.SetText(dateText)
+	})
 }
 
 // CreateRenderer returns the widget renderer

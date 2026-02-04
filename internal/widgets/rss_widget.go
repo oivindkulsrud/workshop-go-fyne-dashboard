@@ -82,13 +82,17 @@ func NewRSSWidget(service *services.RSSService, refreshRate time.Duration) *RSSW
 func (w *RSSWidget) fetchFeed() {
 	items, err := w.service.FetchFeed()
 	if err != nil {
-		w.statusLabel.SetText("Unable to load RSS feed")
+		fyne.Do(func() {
+			w.statusLabel.SetText("Unable to load RSS feed")
+		})
 		return
 	}
 
-	w.items = items
-	w.statusLabel.SetText(fmt.Sprintf("Last updated: %s", time.Now().Format("15:04:05")))
-	w.list.Refresh()
+	fyne.Do(func() {
+		w.items = items
+		w.statusLabel.SetText(fmt.Sprintf("Last updated: %s", time.Now().Format("15:04:05")))
+		w.list.Refresh()
+	})
 }
 
 // CreateRenderer returns the widget renderer
